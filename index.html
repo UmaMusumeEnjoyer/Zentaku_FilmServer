@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Đồng Bộ HLS & VTT</title>
+    <!-- Tải thư viện hls.js từ CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 40px;
+        }
+        video {
+            width: 80%;
+            max-width: 900px;
+            border: 2px solid #333;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            background: #000;
+        }
+        .instructions {
+            margin-top: 20px;
+            max-width: 900px;
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Trình phát Web Test: HLS + Phụ đề</h2>
+
+    <!-- crossorigin="anonymous" rất quan trọng để trình duyệt cho phép load file phụ đề -->
+    <video id="video" controls crossorigin="anonymous">
+        <!-- Đường dẫn tới file phụ đề .vtt -->
+        <!-- Nếu bạn đổi tên file vtt, nhớ đổi ở thuộc tính src dưới đây -->
+        <track label="Tiếng Việt" kind="subtitles" srclang="vi" src="./movies/Umayon_sub/[Erai-raws] Umayon - 01 [1080p][Multiple Subtitle][1040227A].vtt" default>
+    </video>
+
+    <div class="instructions">
+        <p><b>Lưu ý:</b> Hãy bật biểu tượng <b>CC</b> (Phụ đề) ở góc dưới cùng bên phải của trình phát video nếu chữ chưa hiện lên.</p>
+    </div>
+
+    <script>
+        var video = document.getElementById('video');
+        // Đường dẫn tới file m3u8 (trỏ vào thư mục con)
+        var videoSrc = './movies/178022/01/index.m3u8';
+
+        if (Hls.isSupported()) {
+            var hls = new Hls();
+            hls.loadSource(videoSrc);
+            hls.attachMedia(video);
+            hls.on(Hls.Events.MANIFEST_PARSED, function() {
+                console.log("Đã tải xong cấu trúc M3U8. Sẵn sàng phát.");
+            });
+            // Bắt lỗi nếu có
+            hls.on(Hls.Events.ERROR, function (event, data) {
+                if (data.fatal) {
+                    console.error("Lỗi HLS.js:", data);
+                }
+            });
+        }
+        // Hỗ trợ Safari (trình duyệt có sẵn HLS native)
+        else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+            video.src = videoSrc;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary and Output Video Directories
+movies/
+temp/
+temp_uploads/
+
+# Binaries and Executables
+ngrok.exe
+ngrok
+
+# Large Media Files (Optional but recommended)
+*.mp4
+*.mkv
+*.webm
+*.ts
+*.m3u8
+
+# Ignore specific large downloaded raw anime folders currently in root
+\[MiniMTBB\]*/
+Hana\ wa\ Saku*/
+
+# OS Files
+.DS_Store
+Thumbs.db
